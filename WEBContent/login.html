@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Login — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script>tailwind.config={theme:{extend:{fontFamily:{display:['"Playfair Display"','serif'],body:['"DM Sans"','sans-serif']}}}}</script>
+</head>
+<body class="font-body min-h-screen flex items-center justify-center py-8 relative overflow-hidden">
+
+  <div class="login-bg absolute inset-0"></div>
+  <div class="absolute inset-0" style="background:linear-gradient(135deg,rgba(31,58,52,.92),rgba(26,37,23,.75))"></div>
+  <div class="orb orb-1" style="opacity:.45"></div>
+  <div class="orb orb-2" style="opacity:.35"></div>
+
+  <a href="index.html" class="fixed top-6 left-6 z-50 glass px-4 py-2 rounded-full text-sm font-medium text-white hover:text-green-300 transition-colors flex items-center gap-2">
+    <i class="fa fa-arrow-left text-xs"></i>Back to Portfolio
+  </a>
+
+  <div class="relative z-10 w-full max-w-md mx-4 auth-enter">
+    <div class="glass-dark rounded-3xl p-8 shadow-2xl">
+
+      <!-- Header -->
+      <div class="text-center mb-7">
+        <div class="w-16 h-16 mx-auto rounded-2xl mb-4 shadow-xl flex items-center justify-center" style="background:linear-gradient(135deg,#ACC8A2,#1F3A34)">
+          <i class="fa fa-key text-white text-2xl"></i>
+        </div>
+        <h1 class="font-display text-3xl font-bold text-white mb-1">Welcome Back</h1>
+        <p class="text-white/55 text-sm">Sign in to your account</p>
+      </div>
+
+      <!-- Alert box -->
+      <div id="alert" class="hidden mb-4 px-4 py-3 rounded-xl text-sm font-medium"></div>
+
+      <!-- Dispatcher info panel -->
+      <div class="disp-panel mb-6">
+        <p class="text-white/70 font-semibold text-xs uppercase tracking-wider mb-3">
+          <i class="fa fa-circle-info mr-1.5" style="color:#ACC8A2"></i>RequestDispatcher in Action
+        </p>
+        <div class="disp-step">
+          <div class="disp-dot-green"></div>
+          <div class="text-white/65">
+            <strong class="text-white/90">On valid login:</strong> LoginServlet sets request attributes, creates session, then calls
+            <span class="code-pill">dispatcher.forward("/DashboardServlet")</span>
+            — URL stays at <span class="code-pill">/LoginServlet</span>
+          </div>
+        </div>
+        <div class="disp-step">
+          <div class="disp-dot-red"></div>
+          <div class="text-white/65">
+            <strong class="text-white/90">On invalid login:</strong> LoginServlet calls
+            <span class="code-pill">res.sendRedirect("login.html?error=invalid")</span>
+            — URL changes, you see <span class="code-pill">?error=invalid</span> in browser
+          </div>
+        </div>
+        <div class="disp-step">
+          <div class="disp-dot-blue"></div>
+          <div class="text-white/65">
+            <strong class="text-white/90">After forward success:</strong> DashboardServlet uses
+            <span class="code-pill">dispatcher.include("/HeaderServlet")</span>
+            to inject the navbar mid-page
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="form" action="LoginServlet" method="POST" novalidate>
+        <div class="mb-4">
+          <label class="block text-white/65 text-xs font-semibold uppercase tracking-wider mb-2">Email</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-white/35"><i class="fa fa-envelope text-sm"></i></span>
+            <input type="email" name="email" id="email" placeholder="you@example.com"
+              class="auth-input w-full pl-11 pr-4 py-3.5 rounded-xl text-white text-sm"/>
+          </div>
+          <p class="text-red-400 text-xs mt-1 hidden" id="err-email">Enter a valid email.</p>
+        </div>
+
+        <div class="mb-5">
+          <label class="block text-white/65 text-xs font-semibold uppercase tracking-wider mb-2">Password</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-white/35"><i class="fa fa-lock text-sm"></i></span>
+            <input type="password" name="password" id="password" placeholder="Your password"
+              class="auth-input w-full pl-11 pr-12 py-3.5 rounded-xl text-white text-sm"/>
+            <button type="button" id="toggle"
+              class="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/80 transition-colors">
+              <i class="fa fa-eye text-sm" id="eye"></i>
+            </button>
+          </div>
+          <p class="text-red-400 text-xs mt-1 hidden" id="err-pass">Password is required.</p>
+        </div>
+
+        <div class="flex items-center justify-between mb-6">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" name="remember" class="w-4 h-4 rounded accent-green-400"/>
+            <span class="text-white/55 text-sm">Remember me</span>
+          </label>
+          <a href="#" class="text-sm font-medium hover:text-white transition-colors" style="color:#ACC8A2">Forgot password?</a>
+        </div>
+
+        <button type="submit" id="submit"
+          class="btn-glow w-full py-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+          <i class="fa fa-right-to-bracket"></i>Sign In
+        </button>
+      </form>
+
+      <div class="flex items-center gap-4 my-5">
+        <div class="flex-1 h-px bg-white/10"></div>
+        <span class="text-white/30 text-xs">or</span>
+        <div class="flex-1 h-px bg-white/10"></div>
+      </div>
+      <p class="text-center text-white/45 text-sm">
+        No account? <a href="register.html" class="font-semibold hover:text-white transition-colors ml-1" style="color:#ACC8A2">Create one →</a>
+      </p>
+
+      <!-- Demo hint -->
+      <div class="mt-5 p-3 rounded-xl text-center" style="background:rgba(172,200,162,.08);border:1px solid rgba(172,200,162,.15)">
+        <p class="text-xs text-white/45">Demo: <span class="text-white/70 font-mono">demo@test.com</span> / <span class="text-white/70 font-mono">demo123</span></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Toggle password
+    document.getElementById('toggle').addEventListener('click',function(){
+      var p=document.getElementById('password'),e=document.getElementById('eye');
+      p.type=p.type==='password'?'text':'password';
+      e.className=p.type==='password'?'fa fa-eye text-sm':'fa fa-eye-slash text-sm';
+    });
+
+    // Validation
+    document.getElementById('form').addEventListener('submit',function(ev){
+      var email=document.getElementById('email').value;
+      var pass=document.getElementById('password').value;
+      var ok=true;
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('err-email').classList.remove('hidden');ok=false;}
+      else document.getElementById('err-email').classList.add('hidden');
+      if(!pass){document.getElementById('err-pass').classList.remove('hidden');ok=false;}
+      else document.getElementById('err-pass').classList.add('hidden');
+      if(!ok){ev.preventDefault();return;}
+      var b=document.getElementById('submit');
+      b.innerHTML='<i class="fa fa-circle-notch fa-spin mr-2"></i>Signing in...';b.disabled=true;
+    });
+
+    // URL param alerts
+    var p=new URLSearchParams(location.search),a=document.getElementById('alert');
+    var msgs={
+      invalid:  ['bg-red-500/20 border border-red-500/30 text-red-300',  '⚠ Invalid email or password.'],
+      session:  ['bg-red-500/20 border border-red-500/30 text-red-300',  '⚠ Session expired. Please sign in again.'],
+      registered:['bg-green-500/20 border border-green-500/30 text-green-300','✓ Account created! Please sign in.'],
+      logout:   ['bg-blue-500/20 border border-blue-500/30 text-blue-300','✓ You have been logged out.']
+    };
+    var key=p.get('error')||p.get('registered')==='true'&&'registered'||p.get('logout')==='true'&&'logout';
+    if(key==='invalid'||key==='session'){
+      a.className='mb-4 px-4 py-3 rounded-xl text-sm font-medium '+msgs[key][0];
+      a.textContent=msgs[key][1];a.classList.remove('hidden');
+    } else if(p.get('registered')==='true'){
+      a.className='mb-4 px-4 py-3 rounded-xl text-sm font-medium '+msgs.registered[0];
+      a.textContent=msgs.registered[1];a.classList.remove('hidden');
+    } else if(p.get('logout')==='true'){
+      a.className='mb-4 px-4 py-3 rounded-xl text-sm font-medium '+msgs.logout[0];
+      a.textContent=msgs.logout[1];a.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

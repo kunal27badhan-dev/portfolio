@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Register — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script>tailwind.config={theme:{extend:{fontFamily:{display:['"Playfair Display"','serif'],body:['"DM Sans"','sans-serif']}}}}</script>
+</head>
+<body class="font-body min-h-screen flex items-center justify-center py-8 relative overflow-hidden">
+
+  <div class="register-bg absolute inset-0"></div>
+  <div class="absolute inset-0" style="background:linear-gradient(135deg,rgba(83,84,52,.92),rgba(31,58,52,.80))"></div>
+  <div class="orb orb-2" style="opacity:.4"></div>
+  <div class="orb orb-3" style="opacity:.3"></div>
+
+  <a href="index.html" class="fixed top-6 left-6 z-50 glass px-4 py-2 rounded-full text-sm font-medium text-white hover:text-yellow-200 transition-colors flex items-center gap-2">
+    <i class="fa fa-arrow-left text-xs"></i>Back to Portfolio
+  </a>
+
+  <div class="relative z-10 w-full max-w-md mx-4 auth-enter">
+    <div class="glass-dark rounded-3xl p-8 shadow-2xl">
+
+      <div class="text-center mb-7">
+        <div class="w-16 h-16 mx-auto rounded-2xl mb-4 shadow-xl flex items-center justify-center" style="background:linear-gradient(135deg,#D7D8B6,#535434)">
+          <i class="fa fa-user-plus text-white text-2xl"></i>
+        </div>
+        <h1 class="font-display text-3xl font-bold text-white mb-1">Create Account</h1>
+        <p class="text-white/55 text-sm">Join the portfolio system</p>
+      </div>
+
+      <div id="alert" class="hidden mb-4 px-4 py-3 rounded-xl text-sm font-medium"></div>
+
+      <!-- Dispatcher info panel -->
+      <div class="disp-panel mb-6">
+        <p class="text-white/70 font-semibold text-xs uppercase tracking-wider mb-3">
+          <i class="fa fa-circle-info mr-1.5 text-yellow-300"></i>RegisterServlet Flow
+        </p>
+        <div class="disp-step">
+          <div class="disp-dot-orange"></div>
+          <div class="text-white/65">
+            <strong class="text-white/90">On success:</strong>
+            <span class="code-pill">res.sendRedirect("login.html?registered=true")</span>
+            — browser makes a new request, URL changes to login page
+          </div>
+        </div>
+        <div class="disp-step">
+          <div class="disp-dot-red"></div>
+          <div class="text-white/65">
+            <strong class="text-white/90">On error:</strong>
+            <span class="code-pill">res.sendRedirect("register.html?error=...")</span>
+            — you stay on register page, error shown via URL param
+          </div>
+        </div>
+        <div class="disp-step">
+          <div class="disp-dot-green"></div>
+          <div class="text-white/65">
+            <strong class="text-white/90">User data stored</strong> in
+            <span class="code-pill">RegisterServlet.users</span> static map, 
+            read directly by LoginServlet in the same JVM
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="form" action="RegisterServlet" method="POST" novalidate>
+
+        <div class="mb-4">
+          <label class="block text-white/65 text-xs font-semibold uppercase tracking-wider mb-2">Full Name</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-white/35"><i class="fa fa-user text-sm"></i></span>
+            <input type="text" name="name" id="name" placeholder="Kunal Badhan"
+              class="auth-input w-full pl-11 pr-4 py-3.5 rounded-xl text-white text-sm"/>
+          </div>
+          <p class="text-red-400 text-xs mt-1 hidden" id="err-name">Name is required.</p>
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-white/65 text-xs font-semibold uppercase tracking-wider mb-2">Email</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-white/35"><i class="fa fa-envelope text-sm"></i></span>
+            <input type="email" name="email" id="email" placeholder="you@example.com"
+              class="auth-input w-full pl-11 pr-4 py-3.5 rounded-xl text-white text-sm"/>
+          </div>
+          <p class="text-red-400 text-xs mt-1 hidden" id="err-email">Enter a valid email.</p>
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-white/65 text-xs font-semibold uppercase tracking-wider mb-2">Password</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-white/35"><i class="fa fa-lock text-sm"></i></span>
+            <input type="password" name="password" id="password" placeholder="Min. 6 characters"
+              class="auth-input w-full pl-11 pr-12 py-3.5 rounded-xl text-white text-sm"/>
+            <button type="button" id="toggle1"
+              class="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/80 transition-colors">
+              <i class="fa fa-eye text-sm" id="eye1"></i>
+            </button>
+          </div>
+          <!-- Strength bar -->
+          <div class="mt-2 flex gap-1.5">
+            <div class="flex-1 h-1 rounded-full bg-white/10 transition-all duration-300" id="s1"></div>
+            <div class="flex-1 h-1 rounded-full bg-white/10 transition-all duration-300" id="s2"></div>
+            <div class="flex-1 h-1 rounded-full bg-white/10 transition-all duration-300" id="s3"></div>
+            <div class="flex-1 h-1 rounded-full bg-white/10 transition-all duration-300" id="s4"></div>
+          </div>
+          <p class="text-xs text-white/35 mt-1" id="str-lbl">Enter a password</p>
+          <p class="text-red-400 text-xs mt-1 hidden" id="err-pass">Min. 6 characters.</p>
+        </div>
+
+        <div class="mb-6">
+          <label class="block text-white/65 text-xs font-semibold uppercase tracking-wider mb-2">Confirm Password</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-white/35"><i class="fa fa-lock-open text-sm"></i></span>
+            <input type="password" name="confirmPassword" id="confirm" placeholder="Repeat password"
+              class="auth-input w-full pl-11 pr-12 py-3.5 rounded-xl text-white text-sm"/>
+            <button type="button" id="toggle2"
+              class="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/80 transition-colors">
+              <i class="fa fa-eye text-sm" id="eye2"></i>
+            </button>
+          </div>
+          <p class="text-red-400 text-xs mt-1 hidden" id="err-confirm">Passwords do not match.</p>
+        </div>
+
+        <button type="submit" id="submit"
+          class="btn-glow w-full py-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+          <i class="fa fa-user-plus"></i>Create Account
+        </button>
+      </form>
+
+      <div class="flex items-center gap-4 my-5">
+        <div class="flex-1 h-px bg-white/10"></div>
+        <span class="text-white/30 text-xs">already registered?</span>
+        <div class="flex-1 h-px bg-white/10"></div>
+      </div>
+      <p class="text-center">
+        <a href="login.html" class="font-semibold text-sm hover:text-white transition-colors" style="color:#D7D8B6">Sign in instead →</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Password toggles
+    function mkToggle(btnId,inputId,iconId){
+      document.getElementById(btnId).addEventListener('click',function(){
+        var i=document.getElementById(inputId),e=document.getElementById(iconId);
+        i.type=i.type==='password'?'text':'password';
+        e.className=i.type==='password'?'fa fa-eye text-sm':'fa fa-eye-slash text-sm';
+      });
+    }
+    mkToggle('toggle1','password','eye1');
+    mkToggle('toggle2','confirm','eye2');
+
+    // Strength meter
+    var segs=['s1','s2','s3','s4'];
+    var clrs=['bg-red-500','bg-orange-400','bg-yellow-400','bg-green-400'];
+    var lbls=['Weak','Fair','Good','Strong'];
+    var lblClrs=['text-red-400','text-orange-400','text-yellow-400','text-green-400'];
+    document.getElementById('password').addEventListener('input',function(){
+      var v=this.value,s=0;
+      if(v.length>=6)s++;
+      if(v.length>=10)s++;
+      if(/[A-Z]/.test(v)&&/[0-9]/.test(v))s++;
+      if(/[^A-Za-z0-9]/.test(v))s++;
+      segs.forEach(function(id,i){
+        document.getElementById(id).className='flex-1 h-1 rounded-full transition-all duration-300 '+(i<s?clrs[s-1]:'bg-white/10');
+      });
+      var l=document.getElementById('str-lbl');
+      if(!v){l.textContent='Enter a password';l.className='text-xs text-white/35 mt-1';}
+      else{l.textContent=lbls[s-1]||'Weak';l.className='text-xs mt-1 '+(lblClrs[s-1]||'text-red-400');}
+    });
+
+    // Form validation
+    document.getElementById('form').addEventListener('submit',function(ev){
+      var n=document.getElementById('name').value.trim();
+      var e=document.getElementById('email').value;
+      var p=document.getElementById('password').value;
+      var c=document.getElementById('confirm').value;
+      var ok=true;
+      if(!n){document.getElementById('err-name').classList.remove('hidden');ok=false;}
+      else document.getElementById('err-name').classList.add('hidden');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){document.getElementById('err-email').classList.remove('hidden');ok=false;}
+      else document.getElementById('err-email').classList.add('hidden');
+      if(p.length<6){document.getElementById('err-pass').classList.remove('hidden');ok=false;}
+      else document.getElementById('err-pass').classList.add('hidden');
+      if(p!==c){document.getElementById('err-confirm').classList.remove('hidden');ok=false;}
+      else document.getElementById('err-confirm').classList.add('hidden');
+      if(!ok){ev.preventDefault();return;}
+      var b=document.getElementById('submit');
+      b.innerHTML='<i class="fa fa-circle-notch fa-spin mr-2"></i>Creating...';b.disabled=true;
+    });
+
+    // URL param alerts
+    var p=new URLSearchParams(location.search),a=document.getElementById('alert');
+    var msgs={exists:'⚠ Email already registered.',mismatch:'⚠ Passwords do not match.',weak:'⚠ Password too short (min 6).',empty:'⚠ Please fill all fields.'};
+    var err=p.get('error');
+    if(msgs[err]){
+      a.className='mb-4 px-4 py-3 rounded-xl text-sm font-medium bg-red-500/20 border border-red-500/30 text-red-300';
+      a.textContent=msgs[err];a.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
