@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>User Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script>
+    tailwind.config = {
+      darkMode:'class',
+      theme:{ extend:{ fontFamily:{ display:['"Playfair Display"','serif'], body:['"DM Sans"','sans-serif'] } } }
+    }
+  </script>
+</head>
+<body class="font-body">
+  
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="font-display font-black text-xl text-white tracking-wide">
+        <span style="color:var(--c-accent)">K</span>B
+      </a>
+      <a href="index.html" class="btn-outline px-6 py-2 rounded-full text-sm font-semibold">
+        <i class="fa fa-arrow-left mr-2"></i>Back to Portfolio
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <section class="relative min-h-screen pt-28 pb-16 px-6 overflow-hidden">
+    <div class="hero-bg absolute inset-0"></div>
+    <div class="hero-overlay absolute inset-0"></div>
+    
+    <div class="max-w-6xl mx-auto relative z-10">
+      
+      <!-- Header -->
+      <div class="text-center mb-12">
+        <h1 class="font-display font-black text-5xl md:text-6xl text-white mb-4">
+          User <span class="grad-text">Management</span>
+        </h1>
+        <p class="text-white/80 text-lg">Full CRUD Operations with MongoDB</p>
+      </div>
+
+      <!-- User Form -->
+      <div class="glass-light rounded-2xl p-8 mb-12 max-w-2xl mx-auto">
+        <h2 class="font-display text-3xl font-bold mb-6" style="color:#2F5233">
+          <i class="fa fa-user-plus mr-2" style="color:#4A7C4E"></i>
+          <span id="form-title">Add New User</span>
+        </h2>
+        
+        <form id="user-form" class="space-y-4">
+          <input type="hidden" id="user-id" value="">
+          
+          <div>
+            <label class="block text-sm font-semibold mb-2" style="color:#2F5233">Username</label>
+            <input type="text" id="username" required 
+              class="w-full px-4 py-3 rounded-lg glass-light focus:outline-none focus:ring-2"
+              style="border:1px solid rgba(172,200,162,0.2);--tw-ring-color:var(--c-accent);color:var(--c-primary);font-weight:500"
+              placeholder="Enter username">
+          </div>
+          
+          <div>
+            <label class="block text-sm font-semibold mb-2" style="color:#2F5233">Password</label>
+            <input type="password" id="password" required 
+              class="w-full px-4 py-3 rounded-lg glass-light focus:outline-none focus:ring-2"
+              style="border:1px solid rgba(172,200,162,0.2);--tw-ring-color:var(--c-accent);color:var(--c-primary);font-weight:500"
+              placeholder="Enter password">
+          </div>
+          
+          <div>
+            <label class="block text-sm font-semibold mb-2" style="color:#2F5233">Email</label>
+            <input type="email" id="email" required 
+              class="w-full px-4 py-3 rounded-lg glass-light focus:outline-none focus:ring-2"
+              style="border:1px solid rgba(172,200,162,0.2);--tw-ring-color:var(--c-accent);color:var(--c-primary);font-weight:500"
+              placeholder="Enter email">
+          </div>
+          
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-2" style="color:#2F5233">City</label>
+              <input type="text" id="city" required 
+                class="w-full px-4 py-3 rounded-lg glass-light focus:outline-none focus:ring-2"
+                style="border:1px solid rgba(172,200,162,0.2);--tw-ring-color:var(--c-accent);color:var(--c-primary);font-weight:500"
+                placeholder="Enter city">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-semibold mb-2" style="color:#2F5233">Department</label>
+              <input type="text" id="department" required 
+                class="w-full px-4 py-3 rounded-lg glass-light focus:outline-none focus:ring-2"
+                style="border:1px solid rgba(172,200,162,0.2);--tw-ring-color:var(--c-accent);color:var(--c-primary);font-weight:500"
+                placeholder="Enter department">
+            </div>
+          </div>
+          
+          <div class="flex gap-3 pt-4">
+            <button type="submit" class="btn-glow px-8 py-3 rounded-full font-semibold text-sm flex-1">
+              <i class="fa fa-save mr-2"></i><span id="submit-btn-text">Add User</span>
+            </button>
+            <button type="button" id="cancel-btn" class="btn-outline px-8 py-3 rounded-full font-semibold text-sm hidden">
+              <i class="fa fa-times mr-2"></i>Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Users Table -->
+      <div class="glass-light rounded-2xl p-8">
+        <h2 class="font-display text-3xl font-bold mb-6" style="color:#2F5233">
+          <i class="fa fa-users mr-2" style="color:#4A7C4E"></i>Active Users
+        </h2>
+        
+        <div id="loading" class="text-center py-8 hidden">
+          <i class="fa fa-spinner fa-spin text-3xl" style="color:var(--c-accent)"></i>
+          <p class="text-white/60 mt-3">Loading users...</p>
+        </div>
+        
+        <div id="no-users" class="text-center py-8 hidden">
+          <i class="fa fa-inbox text-5xl mb-4" style="color:rgba(172,200,162,0.3)"></i>
+          <p class="text-white/60">No users found. Add your first user!</p>
+        </div>
+        
+        <div id="users-table-container" class="overflow-x-auto">
+          <table class="w-full" id="users-table">
+            <thead>
+              <tr class="border-b" style="border-color:rgba(172,200,162,0.2)">
+                <th class="text-left py-3 px-4 font-bold text-base" style="color:#4A7C4E">Username</th>
+                <th class="text-left py-3 px-4 font-bold text-base" style="color:#4A7C4E">Email</th>
+                <th class="text-left py-3 px-4 font-bold text-base" style="color:#4A7C4E">City</th>
+                <th class="text-left py-3 px-4 font-bold text-base" style="color:#4A7C4E">Department</th>
+                <th class="text-center py-3 px-4 font-bold text-base" style="color:#4A7C4E">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-body" style="color:var(--c-primary)">
+              <!-- Users will be populated here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <script src="js/user-management.js"></script>
+</body>
+</html>
